@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="21701" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="21701"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="NSApplication">
+            <connections>
+                <outlet property="delegate" destination="Voe-Tx-rLC" id="GzC-gU-4Uq"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customObject id="Voe-Tx-rLC" customClass="AppDelegate" customModule="Runner" customModuleProvider="target"/>
+        <menu title="Main Menu" systemMenu="main" id="AYu-sK-qS6">
+            <items>
+                <menuItem title="Atlas" id="1Xt-HY-uBw">
+                    <menu key="submenu" title="Atlas" systemMenu="apple" id="uQy-OC-R2g">
+                        <items>
+                            <menuItem title="About Atlas" id="d7K-bZ-e0v">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="orderFrontStandardAboutPanel:" target="-1" id="EsC-4O-2Rc"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="0lV-hH-xvT"/>
+                            <menuItem title="Hide Atlas" keyEquivalent="h" id="HDI-cU-K7y">
+                                <connections>
+                                    <action selector="hide:" target="-1" id="xLY-2A-0xF"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Hide Others" keyEquivalent="h" id="r9n-0y-GVd">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="hideOtherApplications:" target="-1" id="g8I-aH-C3T"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show All" id="W7Q-VM-A0f">
+                                <connections>
+                                    <action selector="unhideAllApplications:" target="-1" id="v9g-DR-TyL"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="0jY-aY-G3s"/>
+                            <menuItem title="Quit Atlas" keyEquivalent="q" id="5kQ-0o-LdI">
+                                <connections>
+                                    <action selector="terminate:" target="-1" id="tZp-2U-6Qe"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Edit" id="1y8-fx-mWv">
+                    <menu key="submenu" title="Edit" id="k2y-VV-hzC">
+                        <items>
+                            <menuItem title="Undo" keyEquivalent="z" id="v5v-Jt-1xV">
+                                <connections>
+                                    <action selector="undo:" target="-1" id="n2e-6H-1aQ"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Redo" keyEquivalent="Z" id="JfK-fq-zJp">
+                                <connections>
+                                    <action selector="redo:" target="-1" id="e8A-3C-yPz"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="P2A-8d-uWn"/>
+                            <menuItem title="Cut" keyEquivalent="x" id="G9Y-2H-uE8">
+                                <connections>
+                                    <action selector="cut:" target="-1" id="h5Q-9A-nW4"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Copy" keyEquivalent="c" id="rC7-9P-zXm">
+                                <connections>
+                                    <action selector="copy:" target="-1" id="p4K-6R-cE2"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Paste" keyEquivalent="v" id="3Xa-1L-kF9">
+                                <connections>
+                                    <action selector="paste:" target="-1" id="m7S-3T-gH6"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select All" keyEquivalent="a" id="v2D-5H-bK3">
+                                <connections>
+                                    <action selector="selectAll:" target="-1" id="q1W-8Y-jR5"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="View" id="h3A-6P-mL2">
+                    <menu key="submenu" title="View" id="f9K-2Q-vB7">
+                        <items>
+                            <menuItem title="Enter Full Screen" keyEquivalent="f" id="2Zc-8N-wQ1">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="toggleFullScreen:" target="-1" id="x6T-1V-mN8"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Window" id="b4R-9S-tY6">
+                    <menu key="submenu" title="Window" systemMenu="window" id="T6h-3P-kL9">
+                        <items>
+                            <menuItem title="Minimize" keyEquivalent="m" id="8Qw-5E-rT2">
+                                <connections>
+                                    <action selector="performMiniaturize:" target="-1" id="z9X-4C-vB3"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Zoom" id="6Yt-7U-oP4">
+                                <connections>
+                                    <action selector="performZoom:" target="-1" id="k8D-2F-hJ7"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="1A3-6B-9C4"/>
+                            <menuItem title="Bring All to Front" id="4N7-2K-8M5">
+                                <connections>
+                                    <action selector="arrangeInFront:" target="-1" id="n5P-9Q-wE1"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Help" id="s8D-3F-gH2">
+                    <menu key="submenu" title="Help" systemMenu="help" id="9K2-5J-4V8">
+                        <items>
+                            <menuItem title="Atlas Help" keyEquivalent="?" id="3F6-8A-1D9">
+                                <connections>
+                                    <action selector="showHelp:" target="-1" id="r7L-4S-2K6"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+            </items>
+        </menu>
+        <window title="Atlas" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="MainFlutterWindow" customModule="Runner" customModuleProvider="target">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="196" y="240" width="1280" height="720"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1680" height="1027"/>
+            <view key="contentView" id="EiT-Mj-1SZ">
+                <rect key="frame" x="0.0" y="0.0" width="1280" height="720"/>
+                <autoresizingMask key="autoresizingMask"/>
+            </view>
+        </window>
+    </objects>
+</document>

@@ -1,0 +1,29 @@
+name: atlas_travel_ui
+description: "Atlas — a 3D Travel Discovery UI demo. Splash, onboarding, a 3D destination carousel and a booking flow. UI-only, mock data, no backend, no API keys."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.7.0
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Entrance + micro-animations (fade, slide, scale, shimmer).
+  flutter_animate: ^4.5.0
+  # Fraunces (display serif) + Outfit (body sans), fetched from Google Fonts
+  # at runtime — no local font files, no API key.
+  google_fonts: ^6.2.1
+  # Photo loading with memory/disk cache, placeholder and error states.
+  cached_network_image: ^3.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  # All photography is loaded from Unsplash URLs in lib/data/destinations.dart,
+  # so no local image assets are required.
