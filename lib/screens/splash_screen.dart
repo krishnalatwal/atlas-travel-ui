@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
@@ -22,10 +24,15 @@ class _SplashScreenState extends State<SplashScreen>
     duration: const Duration(seconds: 14),
   )..repeat();
 
+  // Cancellable so dispose() can stop the pending navigation instead of
+  // leaking a timer past the widget's lifetime (Future.delayed cannot be
+  // cancelled, which also failed widget tests with a pending-timer error).
+  Timer? _navTimer;
+
   @override
   void initState() {
     super.initState();
-    Future<void>.delayed(const Duration(milliseconds: 2600), () {
+    _navTimer = Timer(const Duration(milliseconds: 2600), () {
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         PageRouteBuilder<void>(
@@ -44,6 +51,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
+    _navTimer?.cancel();
     _spin.dispose();
     super.dispose();
   }

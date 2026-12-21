@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-import '../data/destinations.dart';
 import '../theme.dart';
 
 /// One photo, cached, with a sand shimmer while loading and a teal
