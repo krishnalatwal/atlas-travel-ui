@@ -34,8 +34,9 @@ One cohesive system, used everywhere:
 - Flutter 3.22+ / Dart 3.7+ (developed against Flutter 3.47.5)
 - Dependencies, all free: `flutter_animate`, `google_fonts`,
   `cached_network_image` — no backend packages, no keys
-- Tests: `test/atlas_test.dart` — catalogue integrity + splash → onboarding
-  navigation
+- Tests: 3 tests across `test/atlas_test.dart` (catalogue integrity +
+  splash → onboarding navigation) and `test/widget_test.dart` (app launches
+  to the splash screen)
 
 ## Run it (on a Mac with Flutter installed)
 
@@ -62,10 +63,10 @@ fetched from Google Fonts on first launch.
 > flutter pub get
 > ```
 
-## Screen-record it for a reel (30–45 s)
+## Demo walkthrough (30–45 s)
 
 1. `flutter run` on a real phone — the animations and tilt feel best there.
-2. Record in this order, one continuous take if you can:
+2. Walk through it in this order:
    - Splash globe spinning in (2.5 s — let it play out)
    - Swipe through the 3 onboarding pages; drag the Santorini card so it
      tilts; tap **Get Started**
@@ -73,8 +74,8 @@ fetched from Google Fonts on first launch.
      then tap a card
    - On Detail, drag the hero photo, scroll the itinerary, tap **Book this
      trip**, pick a date, tap **Confirm booking**
-3. Keep the phone's status bar clean (Do Not Disturb on), record in portrait,
-   and trim to the best 20–30 seconds.
+3. That covers the whole demo — splash, onboarding tilt, 3D carousel,
+   detail tilt, and the mock booking sheet.
 
 ## Project structure
 
@@ -93,7 +94,8 @@ lib/
                              + AtlasGlobePainter (CustomPainter)
     destination_card.dart    3D carousel card + Popular tile
     atlas_image.dart         Cached image + pill chip
-test/atlas_test.dart
+test/atlas_test.dart         Catalogue integrity + splash navigation
+test/widget_test.dart        App launches to the splash screen
 android/ ios/ macos/ web/    Platform scaffolds (app name: Atlas,
                              android: com.krishnalatwal.atlas_travel_ui,
                              iOS/macOS: com.krishnalatwal.atlasTravelUi)
@@ -101,7 +103,8 @@ android/ ios/ macos/ web/    Platform scaffolds (app name: Atlas,
 
 ## Status
 
-Written December 2026. **Not yet run or verified** — Flutter is not
-installed on the machine where this was written, so please run
-`flutter analyze` and `flutter test` on your Mac and report back any
-errors before recording.
+Written December 2026. **Verified 2026-12-21** in a fresh clone on a Mac:
+all 3 tests pass, including after the splash timer-leak fix (the splash
+navigation timer is now cancellable and cancelled in `dispose()`, so it no
+longer outlives the widget). Still a UI-only demo — mock data, mock booking,
+nothing charged or booked.
